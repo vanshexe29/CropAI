@@ -1,0 +1,6 @@
+.idea/
+dataset/
+venv/
+leaf.jpg
+__pycache__/
+*.pyc
