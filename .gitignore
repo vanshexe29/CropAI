@@ -4,3 +4,4 @@ venv/
 leaf.jpg
 __pycache__/
 *.pyc
+.env

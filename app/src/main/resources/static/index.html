@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CropAI | Smarter Farming Through AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #a5e66f;
+            --dark: #101a13;
+            --dark2: #18251b;
+            --text: #203426;
+            --muted: #718075;
+            --light: #f5f7f1;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--light);
+            color: var(--text);
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        nav {
+            height: 76px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--dark);
+            color: white;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--green);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: #d4dfd5;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--green);
+        }
+
+        .nav-button {
+            background: var(--green);
+            color: var(--dark);
+            padding: 11px 19px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 650px;
+            padding: 90px 8%;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg, rgba(12,24,15,0.96) 0%, rgba(12,24,15,0.80) 48%, rgba(12,24,15,0.25) 100%),
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 690px;
+        }
+
+        .tag {
+            display: inline-block;
+            color: var(--green);
+            border: 1px solid rgba(165,230,111,0.4);
+            background: rgba(165,230,111,0.08);
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 6vw, 70px);
+            line-height: 1.08;
+            letter-spacing: -3px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 span {
+            color: var(--green);
+        }
+
+        .hero p {
+            max-width: 550px;
+            color: #d0d9d0;
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 34px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .primary-button, .secondary-button {
+            padding: 15px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .primary-button {
+            background: var(--green);
+            color: var(--dark);
+        }
+
+        .primary-button:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        .secondary-button {
+            border: 1px solid #ffffff70;
+            color: white;
+        }
+
+        .secondary-button:hover {
+            background: #ffffff20;
+        }
+
+        /* INTRO STRIP */
+
+        .intro-strip {
+            background: var(--dark2);
+            color: white;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .intro-strip p {
+            color: #c1cec2;
+            font-size: 14px;
+        }
+
+        .intro-strip strong {
+            color: var(--green);
+        }
+
+        /* COMMON SECTION */
+
+        .section {
+            padding: 95px 8%;
+        }
+
+        .section-label {
+            color: #558b3f;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .section-heading {
+            font-size: clamp(30px, 4vw, 43px);
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+            margin-bottom: 18px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            line-height: 1.8;
+            max-width: 600px;
+        }
+
+        /* ABOUT */
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .about-image {
+            height: 430px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 22px;
+        }
+
+        .about-content p {
+            color: var(--muted);
+            line-height: 1.9;
+            margin-top: 20px;
+        }
+
+        .about-points {
+            margin-top: 25px;
+            display: grid;
+            gap: 15px;
+        }
+
+        .about-point {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .check {
+            width: 25px;
+            height: 25px;
+            background: #e2f2d8;
+            color: #438b35;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+        }
+
+        /* FEATURES */
+
+        .features {
+            background: #eaf0e5;
+        }
+
+        .features-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .features-header .section-description {
+            margin: auto;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 32px;
+            border-radius: 18px;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(30,60,30,0.08);
+        }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            background: #eaf5df;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            font-size: 24px;
+            margin-bottom: 23px;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* SCANNER */
+
+        .scanner-section {
+            background: var(--dark);
+            color: white;
+        }
+
+        .scanner-layout {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        .scanner-section .section-label {
+            color: var(--green);
+        }
+
+        .scanner-section .section-description {
+            color: #aab9ad;
+        }
+
+        .scanner-card {
+            background: white;
+            color: var(--text);
+            padding: 30px;
+            border-radius: 22px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .scanner-card h3 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .scanner-subtitle {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 22px;
+        }
+
+        .upload-box {
+            border: 2px dashed #b8cfad;
+            background: #f6faf3;
+            border-radius: 16px;
+            padding: 35px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .upload-box:hover {
+            background: #edf6e7;
+            border-color: #6b9c50;
+        }
+
+        .upload-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .upload-box h4 {
+            margin-bottom: 7px;
+        }
+
+        .upload-box p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        #imageInput {
+            display: none;
+        }
+
+        #preview {
+            display: none;
+            max-width: 100%;
+            max-height: 240px;
+            object-fit: contain;
+            border-radius: 12px;
+            margin: 20px auto 0;
+        }
+
+        .predict-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background: #6caa49;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .predict-btn:hover {
+            background: #548b36;
+        }
+
+        .predict-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .result {
+            display: none;
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 12px;
+            background: #eef7e9;
+            border: 1px solid #d9ebce;
+            overflow-wrap: anywhere;
+        }
+
+        .result h4 {
+            margin-bottom: 10px;
+            color: #376b2c;
+        }
+
+        #predictionText {
+            color: #415642;
+            font-size: 14px;
+            line-height: 1.7;
+            white-space: pre-line;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #0b130d;
+            color: white;
+            padding: 45px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        footer p {
+            color: #9aaa9d;
+            font-size: 13px;
+        }
+
+        footer .logo {
+            margin-bottom: 8px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .about, .scanner-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-image {
+                height: 330px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 0 5%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .nav-button {
+                padding: 9px 13px;
+            }
+
+            .hero {
+                padding: 75px 6%;
+                min-height: 580px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .section {
+                padding: 70px 6%;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .scanner-card {
+                padding: 20px;
+            }
+
+            .intro-strip {
+                padding: 25px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Crop<span>AI.</span></div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#scanner">AI Scanner</a>
+    </div>
+
+    <a href="#scanner" class="nav-button">Try CropAI →</a>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+    <div class="hero-content">
+
+        <div class="tag">AI-POWERED AGRICULTURE</div>
+
+        <h1>
+            Healthier crops.<br>
+            Smarter farming.<br>
+            <span>Powered by AI.</span>
+        </h1>
+
+        <p>
+            CropAI uses artificial intelligence to analyze crop leaf
+            images and identify possible plant diseases.
+            Helping farmers make more informed decisions, one leaf at a time.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#scanner" class="primary-button">Analyze Your Crop →</a>
+            <a href="#about" class="secondary-button">Discover CropAI</a>
+        </div>
+
+    </div>
+</section>
+
+<div class="intro-strip">
+    <p><strong>AI-driven insights</strong> for a healthier agricultural future.</p>
+    <p>Technology • Agriculture • Innovation</p>
+</div>
+
+<!-- ABOUT -->
+
+<section class="section about" id="about">
+
+    <img
+            class="about-image"
+            src="https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=1000&q=85"
+            alt="Green agricultural field"
+    >
+
+    <div class="about-content">
+
+        <div class="section-label">ABOUT CROPAI</div>
+
+        <h2 class="section-heading">
+            Bringing intelligence to the fields.
+        </h2>
+
+        <p>
+            Plant diseases can affect crop quality and agricultural
+            productivity. Identifying potential problems early can
+            help farmers take timely action.
+        </p>
+
+        <p>
+            CropAI combines machine learning and image recognition
+            to examine uploaded leaf images and predict possible
+            plant diseases.
+        </p>
+
+        <div class="about-points">
+            <div class="about-point">
+                <span class="check">✓</span>
+                AI-based image analysis
+            </div>
+
+            <div class="about-point">
+                <span class="check">✓</span>
+                Fast disease predictions
+            </div>
+
+            <div class="about-point">
+                <span class="check">✓</span>
+                Simple and accessible interface
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="section features" id="features">
+
+    <div class="features-header">
+        <div class="section-label">WHAT WE OFFER</div>
+
+        <h2 class="section-heading">Technology that works for nature.</h2>
+
+        <p class="section-description">
+            Making crop disease identification simpler through
+            intelligent image analysis.
+        </p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">📷</div>
+            <h3>Image Upload</h3>
+            <p>
+                Upload a clear photograph of a plant leaf
+                for AI-powered analysis.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <h3>AI Detection</h3>
+            <p>
+                A deep learning model analyzes the uploaded
+                image to identify possible diseases.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Quick Results</h3>
+            <p>
+                Receive the model's prediction without
+                manually examining every symptom.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🌱</div>
+            <h3>Crop Awareness</h3>
+            <p>
+                Understand potential plant health problems
+                through image-based identification.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔬</div>
+            <h3>Deep Learning</h3>
+            <p>
+                Built using a ResNet18 convolutional neural
+                network architecture.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🌍</div>
+            <h3>Smart Agriculture</h3>
+            <p>
+                Exploring how modern AI technology can
+                support more informed farming decisions.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- AI SCANNER -->
+
+<section class="section scanner-section" id="scanner">
+
+    <div class="scanner-layout">
+
+        <div>
+            <div class="section-label">TRY OUR AI MODEL</div>
+
+            <h2 class="section-heading">
+                Give your crop a health check.
+            </h2>
+
+            <p class="section-description">
+                Upload an image of a plant leaf. CropAI will process
+                the image using its trained deep learning model
+                and display the prediction.
+            </p>
+        </div>
+
+        <div class="scanner-card">
+
+            <h3>Crop Disease Scanner</h3>
+
+            <p class="scanner-subtitle">
+                Upload a clear image of a plant leaf to begin.
+            </p>
+
+            <div class="upload-box"
+                 onclick="document.getElementById('imageInput').click()">
+
+                <div class="upload-icon">📸</div>
+
+                <h4>Upload your leaf image</h4>
+
+                <p>Click to browse images from your device</p>
+
+                <input
+                        type="file"
+                        id="imageInput"
+                        accept="image/*"
+                        onchange="previewImage(event)"
+                >
+
+            </div>
+
+            <img id="preview" alt="Selected crop image preview">
+
+            <button class="predict-btn" id="predictBtn"
+                    onclick="predictCrop()">
+                Analyze with CropAI →
+            </button>
+
+            <div class="result" id="result">
+                <h4>Analysis Result</h4>
+                <p id="predictionText">
+                    Your AI prediction will appear here.
+                </p>
+
+                <div id="diseaseInfo" style="display:none; margin-top:15px;">
+                    <h4>Disease Information</h4>
+                    <p id="diseaseDescription"></p>
+                    <h4 style="margin-top:12px;">Prevention</h4>
+                    <p id="diseasePrevention"></p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div>
+        <div class="logo">Crop<span>AI.</span></div>
+        <p>Smarter farming starts with smarter technology.</p>
+    </div>
+
+    <p>© 2026 CropAI. Built with AI and innovation.</p>
+
+</footer>
+
+<script>
+
+    function previewImage(event) {
+
+        const file = event.target.files[0];
+
+        if (!file) return;
+
+        const image = document.getElementById("preview");
+
+        image.src = URL.createObjectURL(file);
+        image.style.display = "block";
+
+        document.getElementById("result").style.display = "none";
+    }
+
+
+    async function predictCrop() {
+
+        const file = document.getElementById("imageInput").files[0];
+
+        if (!file) {
+            alert("Please upload a crop image first.");
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("image", file);
+
+        const resultBox = document.getElementById("result");
+        const predictionText = document.getElementById("predictionText");
+        const predictBtn = document.getElementById("predictBtn");
+
+        resultBox.style.display = "block";
+        predictionText.innerText = "Analyzing your crop image... Please wait.";
+
+        predictBtn.disabled = true;
+        predictBtn.innerText = "Analyzing...";
+
+        try {
+
+            const response = await fetch("/api/predict", {
+                method: "POST",
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.error || "Prediction request failed.");
+            }
+
+            const output = result.prediction || "";
+
+const diseaseMatch = output.match(/Predicted disease:\s*(.+)/i);
+const confidenceMatch = output.match(/Confidence:\s*([\d.]+)\s*%/i);
+
+if (diseaseMatch && confidenceMatch) {
+
+    const disease = diseaseMatch[1]
+        .trim()
+        .replace(/___/g, " — ")
+        .replace(/_/g, " ");
+
+    const confidence = confidenceMatch[1];
+    const infoBox = document.getElementById("diseaseInfo");
+const description = document.getElementById("diseaseDescription");
+const prevention = document.getElementById("diseasePrevention");
+
+if (disease.toLowerCase().includes("early blight")) {
+
+    description.innerText =
+        "Early Blight is a fungal disease that causes brown spots with concentric rings on tomato leaves.";
+
+    prevention.innerText =
+        "Remove infected leaves, avoid overhead watering, and maintain proper spacing between plants.";
+
+} else {
+
+    description.innerText =
+        "This plant may be affected by " + disease + ". Monitor the crop for visible symptoms.";
+
+    prevention.innerText =
+        "Maintain good field hygiene and seek local agricultural guidance for appropriate treatment.";
+
+}
+
+infoBox.style.display = "block";
+
+    predictionText.innerText =
+        "Disease: " + disease +
+        "\nConfidence: " + confidence + "%";
+
+} else {
+    predictionText.innerText = output || "No prediction was returned.";
+}
+        } catch (error) {
+
+            predictionText.innerText =
+                "Something went wrong: " + error.message;
+
+        } finally {
+
+            predictBtn.disabled = false;
+            predictBtn.innerText = "Analyze with CropAI →";
+
+        }
+    }
+
+</script>
+
+</body>
+</html>
